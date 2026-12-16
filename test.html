@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antytrash: test page</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Test page</h1>
+    <nav class="lang"><strong>English</strong> · <a href="pl/test.html" hreflang="pl">Polski</a></nav>
+  </header>
+  <p class="lead">Both tests below try to open a new tab with a plain click, the way trap links do. With Antytrash on, no tab opens. Without it, each test opens a harmless page that says the trap got through.</p>
+
+  <h2>1. Fake video player</h2>
+  <p>An invisible layer covers the player, like on many streaming sites. Click anywhere on it, or on the ✕.</p>
+  <div class="trap" id="player">
+    <span id="playerText">▶ Click to play</span>
+    <span class="fake-close">✕</span>
+    <div class="overlay" id="overlay"></div>
+  </div>
+  <p class="result" id="playerResult"></p>
+
+  <h2>2. Link to a new tab</h2>
+  <p>A normal-looking link that opens in a new tab. Antytrash blocks it and shows a notice with an <strong>Open</strong> button, in case you wanted it. <kbd>Cmd</kbd>-click or the middle button still opens it.</p>
+  <p><a href="trap.html" target="_blank" id="link">Read the full article</a></p>
+
+  <footer><a href="index.html">Antytrash</a> · <a href="privacy.html">Privacy policy</a></footer>
+</main>
+<script>
+  document.getElementById('overlay').addEventListener('click', function () {
+    window.open('trap.html', '_blank');
+    this.remove();
+    document.getElementById('playerText').textContent = '▶ Playing';
+    document.getElementById('playerResult').textContent =
+      'The page got your click and the video “plays”. If no new tab opened, Antytrash stopped the trap.';
+  });
+</script>
+</body>
+</html>

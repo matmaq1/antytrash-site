@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antytrash: stops trap links</title>
+  <meta name="description" content="Antytrash stops trap links: fake close and play buttons and invisible layers that open spam tabs. Your click still works on the page.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Antytrash</h1>
+    <nav class="lang"><strong>English</strong> · <a href="pl/" hreflang="pl">Polski</a></nav>
+  </header>
+
+  <p class="lead">Stops trap links: fake “close” and “play” buttons and invisible layers that open spam tabs. Your click still works on the page, but the spam tab never opens.</p>
+
+  <h2>What it does</h2>
+  <p>Many sites hide a script behind the whole page or behind a button. One click and a casino, a fake virus warning or worse opens in a new tab, sometimes while the site you were on quietly replaces itself (a “tab-under”). Browsers let this through because you really did click.</p>
+  <p>Antytrash lets the page receive your click, so players, galleries and “continue” buttons keep working, but it stops the new tab or window from opening. It does not use lists of bad sites, so it also works on new spam addresses.</p>
+
+  <h2>How to use it</h2>
+  <ul>
+    <li>Open links in a new tab as usual: <kbd>Cmd</kbd>-click on a Mac, <kbd>Ctrl</kbd>-click on Windows, or the middle mouse button. On iPhone and iPad, touch and hold a link and choose “Open in New Tab”.</li>
+    <li>When Antytrash blocks a real link, a small notice appears with an <strong>Open</strong> button, in case you wanted it.</li>
+    <li>The toolbar button shows what was blocked on the current tab. There you can open a blocked address or trust a site, so it can open windows freely.</li>
+    <li>Known sign-in and payment windows (Google, Apple, Microsoft, PayPal and others) open normally.</li>
+  </ul>
+  <p><a href="test.html">Try it on the test page</a>.</p>
+
+  <h2 id="safari">Turn it on in Safari</h2>
+  <div class="card">
+    <p><strong>Mac:</strong> open the Antytrash app once, then in Safari choose Safari → Settings → Extensions and turn on Antytrash. Click “Edit Websites…” and set “Other Websites” to “Allow”, so it can protect every page.</p>
+    <p><strong>iPhone and iPad:</strong> open Settings → Apps → Safari → Extensions → Antytrash, turn it on and allow it on all websites. If you use Safari profiles, turn it on in each profile.</p>
+  </div>
+
+  <h2 id="support">Help and contact</h2>
+  <p>If a site you trust stops opening a window it should, use <strong>Open</strong> in the notice or trust the site from the toolbar button. If a trap still gets through, or something else does not work, please <a href="https://github.com/matmaq1/antytrash-site/issues">open an issue on GitHub</a> with the address of the page.</p>
+  <p><a href="privacy.html">Privacy policy</a>: Antytrash collects no data.</p>
+
+  <footer>Antytrash for Safari (Mac, iPhone, iPad), Chrome, Edge and Firefox.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antytrash: strona testowa</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icon.png" alt="">
+    <h1>Strona testowa</h1>
+    <nav class="lang"><a href="../test.html" hreflang="en">English</a> · <strong>Polski</strong></nav>
+  </header>
+  <p class="lead">Oba testy próbują otworzyć nową kartę zwykłym kliknięciem, tak jak robią to linki-pułapki. Z włączonym Antytrashem żadna karta się nie otworzy. Bez niego każdy test otworzy niegroźną stronę z informacją, że pułapka przeszła.</p>
+
+  <h2>1. Fałszywy odtwarzacz</h2>
+  <p>Odtwarzacz przykrywa niewidoczna warstwa, jak na wielu stronach z filmami. Kliknij w dowolne miejsce albo w ✕.</p>
+  <div class="trap" id="player">
+    <span id="playerText">▶ Kliknij, żeby odtworzyć</span>
+    <span class="fake-close">✕</span>
+    <div class="overlay" id="overlay"></div>
+  </div>
+  <p class="result" id="playerResult"></p>
+
+  <h2>2. Link do nowej karty</h2>
+  <p>Zwyczajnie wyglądający link, który otwiera się w nowej karcie. Antytrash go blokuje i pokazuje dymek z przyciskiem <strong>Otwórz</strong>, gdybyś jednak chciał go otworzyć. <kbd>Cmd</kbd>+klik albo środkowy przycisk dalej go otwierają.</p>
+  <p><a href="trap.html" target="_blank" id="link">Czytaj cały artykuł</a></p>
+
+  <footer><a href="index.html">Antytrash</a> · <a href="privacy.html">Polityka prywatności</a></footer>
+</main>
+<script>
+  document.getElementById('overlay').addEventListener('click', function () {
+    window.open('trap.html', '_blank');
+    this.remove();
+    document.getElementById('playerText').textContent = '▶ Odtwarzanie';
+    document.getElementById('playerResult').textContent =
+      'Strona odebrała kliknięcie i film „gra”. Jeśli nie otworzyła się nowa karta, Antytrash zatrzymał pułapkę.';
+  });
+</script>
+</body>
+</html>
